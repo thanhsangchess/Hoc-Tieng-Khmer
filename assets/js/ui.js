@@ -20,6 +20,7 @@
     done: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.3"/>',
     again: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
+    down: '<path d="M6 9l6 6 6-6"/>',
     cards: '<rect x="3.5" y="7" width="13" height="13" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16"/>'
   };
   KH.icon = function (name, cls) {
@@ -47,7 +48,7 @@
     function start() { qs = makeQuestions(); i = 0; right = 0; missed = []; answered = false; draw(); }
     function optHtml(o, k) {
       var body = o.t === 'km' ? '<span class="km" lang="km">' + esc(o.v) + '</span>'
-        : o.t === 'read' ? '<span class="read" style="color:inherit">' + esc(o.v) + '</span>' : '<span>' + esc(o.v) + '</span>';
+        : o.t === 'read' ? '<span class="read" style="color:inherit">' + KH.rd(o.v) + '</span>' : '<span>' + esc(o.v) + '</span>';
       return '<button class="option" data-k="' + k + '"><span class="option__key" aria-hidden="true">' + (k + 1) + '</span>' + body +
         '<span class="option__mark"></span></button>';
     }
@@ -143,7 +144,7 @@
         '<button class="flash' + (flipped ? ' is-flipped' : '') + '" data-flip>' +
         '<span class="flash__in">' +
         '<span class="flash__face flash__face--front"' + (flipped ? ' aria-hidden="true"' : '') + '><span class="km" lang="km">' + esc(w.km) + '</span><span class="flash__hint">Chạm để lật thẻ</span></span>' +
-        '<span class="flash__face flash__face--back"' + (flipped ? '' : ' aria-hidden="true"') + '><span class="flash__read">' + esc(w.read) + '</span><span class="flash__vi">' + esc(w.vi) + '</span>' +
+        '<span class="flash__face flash__face--back"' + (flipped ? '' : ' aria-hidden="true"') + '><span class="flash__read">' + KH.rd(w.read) + '</span><span class="flash__vi">' + esc(w.vi) + '</span>' +
         (w.note ? '<span class="small muted">' + KH.rich(w.note) + '</span>' : '') + '</span>' +
         '</span></button>' +
         '<div class="cardnav">' +
@@ -170,9 +171,9 @@
     return words.map(function (w) {
       var known = KH.isKnown(w.km);
       return '<li class="word"><span class="km" lang="km">' + esc(w.km) + '</span>' +
-        '<span><span class="word__vi">' + esc(w.vi) + '</span><br><span class="word__sub"><span class="read">' + esc(w.read) + '</span>' +
+        '<span><span class="word__vi">' + esc(w.vi) + '</span><br><span class="word__sub"><span class="read">' + KH.rd(w.read) + '</span>' +
         (w.note ? ', ' + KH.rich(w.note) : '') + (showLesson ? ', <a href="#/bai/' + w.lesson + '">Bài ' + w.lesson + '</a>' : '') + '</span></span>' +
-        '<button class="starbtn" data-known-km="' + esc(w.km) + '" aria-pressed="' + known + '" aria-label="' + (known ? 'Bỏ đánh dấu đã thuộc từ ' : 'Đánh dấu đã thuộc từ ') + esc(w.read) + '">' + icon('done') + '</button></li>';
+        '<button class="starbtn" data-known-km="' + esc(w.km) + '" aria-pressed="' + known + '" aria-label="' + (known ? 'Bỏ đánh dấu đã thuộc từ ' : 'Đánh dấu đã thuộc từ ') + esc(w.read.replace(/_/g, '')) + '">' + icon('done') + '</button></li>';
     }).join('');
   };
   KH.bindKnown = function (root, after) {

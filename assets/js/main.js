@@ -84,11 +84,12 @@
   function resolve(p) {
     switch (p[0] || '') {
       case '': return { nav: '', view: V.home() };
-      case 'bai': return { nav: '', view: V.lesson(+p[1], p[2]) };
+      case 'bai': return { nav: '', view: V.lesson(p[1], p[2]) };
+      case 'chuong': return { nav: +p[1] >= 6 ? 'tu-vung' : '', view: V.chapter(p[1]) };
       case 'bang-chu': return { nav: 'bang-chu', view: V.alphabet(p[1]) };
-      case 'luyen-tap': return { nav: 'luyen-tap', view: V.practice(p[1]) };
+      case 'luyen-tap': return { nav: 'luyen-tap', view: V.practice(p[1], p[2]) };
       case 'tap-viet': return { nav: 'tap-viet', view: V.write(p[1]) };
-      case 'tu-vung': return { nav: 'tu-vung', view: V.vocab() };
+      case 'tu-vung': return { nav: 'tu-vung', view: V.vocab(p[1], p[2]) };
       case 'gioi-thieu': return { nav: 'gioi-thieu', view: V.about() };
       default: return { nav: null, view: V.notFound() };
     }

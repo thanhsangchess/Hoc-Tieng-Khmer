@@ -31,7 +31,7 @@ window.KHMER_DATA.book = {
     42
    ],
    "pages": "47-70",
-   "ready": false
+   "ready": true
   },
   {
    "id": 3,
@@ -41,8 +41,8 @@ window.KHMER_DATA.book = {
     43,
     56
    ],
-   "pages": "71-88",
-   "ready": false
+   "pages": "71-90",
+   "ready": true
   },
   {
    "id": 4,
@@ -53,7 +53,7 @@ window.KHMER_DATA.book = {
     63
    ],
    "pages": "91-102",
-   "ready": false
+   "ready": true
   },
   {
    "id": 5,
@@ -64,15 +64,15 @@ window.KHMER_DATA.book = {
     72
    ],
    "pages": "103-127",
-   "ready": false
+   "ready": true
   },
   {
    "id": 6,
    "roman": "VI",
    "title": "Những từ thông dụng: số đếm, ngày tháng, phương hướng, thân thể",
    "lessons": null,
-   "pages": "129-136",
-   "ready": false
+   "pages": "129-138",
+   "ready": true
   },
   {
    "id": 7,
@@ -80,7 +80,7 @@ window.KHMER_DATA.book = {
    "title": "Từ vựng Khmer-Việt dùng trong sách",
    "lessons": null,
    "pages": "139-164",
-   "ready": false
+   "ready": true
   }
  ],
  "ruleExamples": [
