@@ -1,0 +1,6 @@
+Fonts in this folder are distributed under the SIL Open Font License 1.1
+(https://openfontlicense.org), taken from the Fontsource packages:
+
+- Noto Serif Khmer    (Copyright The Noto Project Authors)
+- Be Vietnam Pro      (Copyright The Be Vietnam Pro Project Authors)
+- Bricolage Grotesque (Copyright The Bricolage Grotesque Project Authors)
