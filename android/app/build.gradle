@@ -1,0 +1,77 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Web nằm ở thư mục gốc của kho (index.html, assets/, data/).
+// Mỗi lần dựng, bản web hiện tại được chép vào trong app, nên app chạy không cần mạng.
+def webRoot = rootProject.projectDir.parentFile
+def webAssets = layout.buildDirectory.dir('generated/web-assets')
+
+def copyWeb = tasks.register('copyWeb', Sync) {
+    from(webRoot) {
+        include 'index.html'
+        include 'assets/**'
+        include 'data/**'
+    }
+    into webAssets.map { it.dir('www') }
+}
+
+// Chìa khoá ký app: đặt trong android/keystore.properties (không đưa lên git).
+def keystoreFile = rootProject.file('keystore.properties')
+def keystore = new Properties()
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystore.load(it) }
+}
+
+android {
+    namespace 'io.github.thanhsangchess.hocchukhmer'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.thanhsangchess.hocchukhmer'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile.exists()) {
+                storeFile rootProject.file(keystore['storeFile'])
+                storePassword keystore['storePassword']
+                keyAlias keystore['keyAlias']
+                keyPassword keystore['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystoreFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    sourceSets {
+        main.assets.srcDir(webAssets)
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}
+
+// Chép web trước khi gói assets vào app.
+tasks.configureEach { task ->
+    if (task.name.startsWith('merge') && task.name.endsWith('Assets')) {
+        task.dependsOn(copyWeb)
+    }
+}
